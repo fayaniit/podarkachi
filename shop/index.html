@@ -452,6 +452,7 @@ const API="https://script.google.com/macros/s/AKfycbzfjTy0irmaVDP3SS2jPMuHBxCndA
 const EDITOR="app/";
 const ASSET={};
 const A=p=>ASSET[p]||p;
+const HU=v=>location.pathname+location.search+"#"+v;
 const LINKS={tg:"https://t.me/podarkachi_admin",wa:"https://wa.me/998902147447",ig:"https://www.instagram.com/podarkachi",ch:"https://t.me/podarkachi_chanel",tel:"tel:+998902147447",route:"https://www.google.com/maps/dir/?api=1&destination=41.007958,71.665911"};
 const PHONE="+998 90 214 7447";
 
@@ -691,7 +692,7 @@ function show(v,dir,keepScroll){
 }
 function go(v,opt){if(!V[v])return;if(v===cur()&&!opt){window.scrollTo({top:0,behavior:"smooth"});return}
  if(v==="home")S.stack=["home"];else if(opt&&opt.root)S.stack=["home",v];else S.stack.push(v);
- try{history.pushState({stack:S.stack.slice()},"","#"+v)}catch(e){}
+ try{history.pushState({stack:S.stack.slice()},"",HU(v))}catch(e){}
  show(v,1)}
 function back(){if(S.viewer)return viewer(null);if(S.stack.length>1){try{history.back()}catch(e){S.stack.pop();show(cur(),-1)}}}
 window.addEventListener("popstate",e=>{if(S.viewer)viewer(null,true);const st=e.state&&e.state.stack;const prev=S.stack.length;
@@ -788,14 +789,14 @@ async function submit(){const x=t();if(S.sending)return;const user=W&&W.initData
  S.sending=false;
  if(!ok){if(btn){btn.disabled=false;btn.textContent=x.send}return fail(x.err)}
  S.cart={items:{},card:"",comment:""};S.files=[];save();haptic("notificationOccurred","success");S.doneOk=true;
- S.stack=["home","done"];try{history.pushState({stack:S.stack.slice()},"","#done")}catch(e){}show("done",1)}
+ S.stack=["home","done"];try{history.pushState({stack:S.stack.slice()},"",HU("done"))}catch(e){}show("done",1)}
 
 /* ---------- Старт ---------- */
 try{W.ready();W.expand();W.setHeaderColor("#1C1C1F");W.setBackgroundColor("#1C1C1F");try{W.setBottomBarColor("#18181B")}catch(e){}W.BackButton.onClick(back);if(W.disableVerticalSwipes)W.disableVerticalSwipes()}catch(e){}
 document.documentElement.lang=S.lang;
 (function(){const h=(location.hash||"").slice(1),v=qs.get("v");let start=ROUTES.includes(v)?v:ROUTES.includes(h)?h:"home";if(start==="done")start="home";
- try{history.replaceState({stack:["home"]},"","#home")}catch(e){}
- if(start!=="home"){S.stack=["home",start];try{history.pushState({stack:S.stack.slice()},"","#"+start)}catch(e){}}
+ try{history.replaceState({stack:["home"]},"",HU("home"))}catch(e){}
+ if(start!=="home"){S.stack=["home",start];try{history.pushState({stack:S.stack.slice()},"",HU(start))}catch(e){}}
  show(start,0)})();
 </script>
 </body>
