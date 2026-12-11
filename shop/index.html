@@ -418,6 +418,11 @@ textarea.field{min-height:120px;resize:vertical}
 .edbar .ic{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);color:var(--gold)}
 .edbar p{font-size:14px;line-height:1.45;color:var(--sand);text-wrap:pretty}
 .edbar p b{color:var(--ivory)}
+.edbar[hidden]{display:none}
+.edbar p{flex:1;min-width:0}
+.edx{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:-8px;border:0;border-radius:50%;background:none;color:var(--sand);cursor:pointer}
+.edx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.edx:hover,.edx:focus-visible{color:var(--ivory);background:rgba(237,230,216,.08)}
 iframe.ed{display:block;width:100%;height:600px;border:0;background:var(--onyx)}
 
 /* Плавающая кнопка заявки */
@@ -642,7 +647,7 @@ cont(){const x=t();return `<div class="wrap">${SH("cont")}<div class="cgrid"><di
   <div class="irow"><span class="ic">${I("truck")}</span><div><dt>${tx(x.delivK)}</dt><dd>${tx(x.deliv)}</dd></div></div>
  </dl></div>
  <figure class="office"><img src="${A("a/office.jpg")}" alt="${esc(x.officeAlt)}" width="720" height="1280" loading="lazy"><figcaption>${tx(x.officeCap)}</figcaption></figure></div></div>`},
-card(){return `<div class="edbar"><div class="wrap"><span class="ic">${I("card","s")}</span><p data-edhint>${t().edHint}</p></div></div><iframe class="ed" src="${EDITOR}?lang=${S.lang}&embed=1" title="${esc(t().card)}"></iframe>`},
+card(){let hid=false;try{hid=localStorage.getItem("pk_edhint")==="1"}catch(e){}return `<div class="edbar"${hid?" hidden":""}><div class="wrap"><span class="ic">${I("card","s")}</span><p data-edhint>${t().edHint}</p><button type="button" class="edx" data-edx aria-label="${esc(t().close)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div><iframe class="ed" src="${EDITOR}?lang=${S.lang}&embed=1" title="${esc(t().card)}"></iframe>`},
 cart(){const x=t();const ids=Object.keys(S.cart.items).filter(k=>S.cart.items[k]>0);const has=ids.length||S.cart.card;
  if(!has)return `<div class="wrap">${SH("cart")}<div class="empty"><span class="ic">${I("bag")}</span><h2 class="h2">${tx(x.emptyH)}</h2><p class="p">${tx(x.empty)}</p><div class="cta2"><button class="btn b-gold" data-go="cat">${esc(x.goCat)}${I("arrow","s")}</button><button class="btn b-line" data-go="card">${I("card","s")}${esc(x.goCard)}</button></div></div></div>`;
  const share=W&&W.requestContact?`<button class="btn b-line full share" data-share="1">${I("tg","s")}${esc(x.share)}</button>`:"";
@@ -733,6 +738,7 @@ function setLang(l){if(!T[l]||l===S.lang)return;S.lang=l;store.set("lang",l);doc
  if(S.viewer){const o=S.viewer;if(o.list[0]&&o.list[0].id)viewer({list:worksList(),i:o.i});else viewer({list:[{src:o.list[0].src,cap:t().certCap}],i:0})}}
 
 function toggleQa(q,force){const on=force!==undefined?force:!q.classList.contains("open");q.classList.toggle("open",on);q.querySelector(".qb").setAttribute("aria-expanded",on)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-edx]");if(!b)return;const bar=b.closest(".edbar");if(bar)bar.hidden=true;try{localStorage.setItem("pk_edhint","1")}catch(x){}fitEditor()});
 function fitEditor(){const f=cache.card&&cache.card.querySelector("iframe");if(!f||cur()!=="card")return;const bar=cache.card.querySelector(".edbar");
  const top=$("#top").getBoundingClientRect().height,tabs=getComputedStyle($("#tabs")).display==="none"?0:$("#tabs").getBoundingClientRect().height;
  f.style.height=Math.max(420,window.innerHeight-top-tabs-(bar?bar.offsetHeight:0))+"px"}
