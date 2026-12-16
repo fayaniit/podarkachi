@@ -789,7 +789,7 @@ async function submit(){const x=t();if(S.sending)return;const user=W&&W.initData
  if(!phone&&!(user&&user.username))return fail(x.needPhone,"ph");
  if(phone&&digits<9)return fail(x.badPhone,"ph");
  S.err="";S.errField="";S.sending=true;const btn=$("#send");if(btn){btn.disabled=true;btn.innerHTML=`<span class="spin"></span>${esc(x.sending)}`}const a=$("#cerr");if(a){a.hidden=true;a.innerHTML=""}
- const body={kind:"order",initData:W?W.initData:"",lang:S.lang,items:S.cart.items,card:S.cart.card,comment:S.cart.comment||"",phone,files:S.files.map(f=>({name:f.name,type:f.type,data:f.data}))};
+ const body={kind:"order",initData:W?W.initData:"",lang:S.lang,items:S.cart.items,names:Object.fromEntries(Object.keys(S.cart.items).map(k=>[k,k[0]==="c"?DATA.L.ru.names[k][0]:DATA.L.ru.names.w[+k.slice(1)-1]])),card:S.cart.card,comment:S.cart.comment||"",phone,files:S.files.map(f=>({name:f.name,type:f.type,data:f.data}))};
  let ok=false;
  if(!W){await new Promise(r=>setTimeout(r,700));ok=true}
  else{try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});const j=await r.json();ok=!!(j&&j.ok)}catch(err){ok=false}}
